@@ -470,8 +470,8 @@ void PrintEvenNumber(int start, int end)
 }
 int main()
 {
-	PrintEvenNumder(1, 10);
-	PrintEvenNumder(20, 30);
+	PrintEvenNumber(1, 10);
+	PrintEvenNumber(20, 30);
 }
 ```
 
@@ -492,7 +492,7 @@ int main()
 ## 코드 6..(2) 
 ```c
 #include <stdio.h>
-void PrintEvenNumder(int start, int end, int flag)
+void PrintEvenNumber(int start, int end, int flag)
 {
 	for (int i = start; i <= end; ++i)
 	{
@@ -503,8 +503,8 @@ void PrintEvenNumder(int start, int end, int flag)
 }
 int main()
 {
-	PrintEvenNumder(1, 10, 1); // 1부터 10까지 짝수 출력 
-	PrintEvenNumder(20, 30, 0); // 20부터 30까지 홀수 출력 
+	PrintEvenNumber(1, 10, 1); // 1부터 10까지 짝수 출력 
+	PrintEvenNumber(20, 30, 0); // 20부터 30까지 홀수 출력 
 }
 ```
 
@@ -517,17 +517,75 @@ int main()
 
 
 ### 설명 
-- **PrintEvenNumder 함수: 이 함수는 세 개의 매개변수를 받음**
-start: 시작 숫자
-end: 끝 숫자
+- **PrintEvenNumber 함수: 이 함수는 세 개의 매개변수를 받음**
+-start: 시작 숫자
+-end: 끝 숫자
 
 - **flag: 0이면 홀수 출력, 1이면 짝수 출력**
-i % 2 == flag를 사용해서 짝수(flag = 1)나 홀수(flag = 0)를 출력하도록 설정된다.
+- i % 2 == flag를 사용해서 짝수(flag = 1)나 홀수(flag = 0)를 출력하도록 설정된다.
 
 - **main 함수** 
-PrintEvenNumder(1, 10, 1)을 호출하면 1부터 10까지의 짝수를 출력한다.
-PrintEvenNumder(20, 30, 0)을 호출하면 20부터 30까지의 홀수를 출력한다.
+-PrintEvenNumber(1, 10, 1)을 호출하면 1부터 10까지의 짝수를 출력한다.
+-PrintEvenNumber(20, 30, 0)을 호출하면 20부터 30까지의 홀수를 출력한다.
 
+## 코드 6..(3)
+```c
+#include <stdio.h>
+void PrintEvenNumder(int start, int end, int isOdd)
+{
+	for (int i = start; i <= end; ++i)
+	{
+		int mod = i % 2;
+		if (mod == isOdd)
+			printf("%d ", i);
+	}
+	printf("\n");
+}
+int main()
+{
+	PrintEvenNumber(1, 10, 1); // 홀수 출력 
+	PrintEvenNumber(20, 30, 0); // 짝수 출력 
+}
+```
 
+### 결과 
+```c
+1 3 5 7 9
+20 22 24 26 28 30
+```
 
+## 설명 
+- **PritnEvenNumber 함수** -> start부터 end까지 숫자를 순차적으로 돌면서  i % 2를 사용해 짝수(나머지 0)와 홀수 (나머지 1)를 구분 
+- isOdd가 1이면 홀수, 0이면 짝수를 출력하도록 함 
+- isOdd 값에 따라 홀수/ 짝수를 출력하는 방식이 잘 구현됨
+
+- **main 함수** 
+-> PrintEvenNumber은 1부터 10까지 홀수를 출력 
+-> PrintEvenNumber(20, 30, 0)은 20부터 30까지 짝수를 출력 
+
+## 코드 6..(4) 
+```c
+#include <stdio.h>
+void PrintNumder(int start, int end, int isOdd);	//선언
+int main()
+{
+	PrintNumder(1, 10, 1);
+	PrintNumder(20, 30, 0);
+}
+void PrintNumder(int start, int end, int isOdd)
+{
+	for (int i = start; i <= end; ++i)
+	{
+		int mod = i % 2;
+		if (mod == isOdd)
+			printf("%d ", i);
+	}
+	printf("\n");
+}
+```
+
+### 결과 
+```
+
+```
 
