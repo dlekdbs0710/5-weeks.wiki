@@ -569,14 +569,14 @@ int main()
 void PrintNumder(int start, int end, int isOdd);	//선언
 int main()
 {
-	PrintNumder(1, 10, 1);
-	PrintNumder(20, 30, 0);
+	PrintNumder(1, 10, 1); //1~10 사이 홀수 출력 
+	PrintNumder(20, 30, 0); // 20~ 30사이 짝수 출력 
 }
 void PrintNumder(int start, int end, int isOdd)
 {
 	for (int i = start; i <= end; ++i)
 	{
-		int mod = i % 2;
+		int mod = i % 2; //i%2는 i를 2호 나눈 나머지를 구하는 연산=> mod 라는 이름의 정수형 변수에 저장, mod는 숫자 i가 홀수인지 짝수인지를 판단하기 위한 값
 		if (mod == isOdd)
 			printf("%d ", i);
 	}
@@ -584,8 +584,6 @@ void PrintNumder(int start, int end, int isOdd)
 }
 ```
 
-### 결과 
-```
-
-```
-
+### 설명 
+- 만약 isOdd가 1이면, 홀수만 출력 
+- 만약 isOdd가 0이면, 짝수만 출력 
