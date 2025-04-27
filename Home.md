@@ -496,15 +496,15 @@ void PrintEvenNumber(int start, int end, int flag)
 {
 	for (int i = start; i <= end; ++i)
 	{
-		if (i % 2 == flag) // flag가 0이면 홀수, 1이면 짝수 
+		if (i % 2 == flag) // flag가 0이면 짝수 , 1이면 홀수 
 			printf("%d ", i);
 	}
 	printf("\n");
 }
 int main()
 {
-	PrintEvenNumber(1, 10, 1); // 1부터 10까지 짝수 출력 
-	PrintEvenNumber(20, 30, 0); // 20부터 30까지 홀수 출력 
+	PrintEvenNumber(1, 10, 1); // 1부터 10까지 홀수 출력 
+	PrintEvenNumber(20, 30, 0); // 20부터 30까지 짝수 출력 
 }
 ```
 
@@ -521,8 +521,8 @@ int main()
 -start: 시작 숫자
 -end: 끝 숫자
 
-- **flag: 0이면 홀수 출력, 1이면 짝수 출력**
-- i % 2 == flag를 사용해서 짝수(flag = 1)나 홀수(flag = 0)를 출력하도록 설정된다.
+- **flag: 0이면 짝수 출력, 1이면 홀수 출력**
+- i % 2 == flag를 사용해서 홀수(flag = 1)나 짝수(flag = 0)를 출력하도록 설정된다.
 
 - **main 함수** 
 -PrintEvenNumber(1, 10, 1)을 호출하면 1부터 10까지의 짝수를 출력한다.
